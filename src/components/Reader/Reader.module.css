@@ -1,0 +1,196 @@
+.wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 0 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 4px;
+  opacity: 0.4;
+}
+
+.emptyTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.emptyHint {
+  font-size: 14px;
+  color: var(--text-dim);
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+/* ── ORP stage ── */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+/* Three-part row: before (right-aligned flex-1) | ORP char | after (left-aligned flex-1) */
+.orpRow {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  max-width: 860px;
+  padding: 0 40px;
+  line-height: 1.15;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  /* font-family: "Times New Roman", serif; */
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  transition: color 0.08s;
+}
+
+.playing .orpRow {
+  color: #fff;
+}
+
+.orpBefore {
+  flex: 1;
+  text-align: right;
+  white-space: nowrap;
+  /* pull trailing letter-spacing back so the last char butts against ORP */
+  /* margin-right: calc(-0.06em); */
+}
+
+.orpChar {
+  flex: 0 0 auto;
+  color: #d94f4f;
+  letter-spacing: 0.06em;
+}
+
+.orpAfter {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* ── context words ── */
+
+.contextRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.contextPrev,
+.contextNext {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contextDot {
+  color: var(--border);
+  font-size: 18px;
+}
+
+/* ── meta / progress ── */
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.counter {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.progressTrack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--border);
+  cursor: pointer;
+  transition: height 0.15s ease;
+  user-select: none;
+}
+
+.progressTrack:hover,
+.dragging {
+  height: 7px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* Scrubber: tooltip + thumb, anchored to hover position */
+.scrubber {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.scrubberThumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.scrubberTooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
